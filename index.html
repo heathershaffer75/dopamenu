@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dopamenu</title>
+  <style>
+    :root {
+      --pink: #ff8fb1;
+      --aqua: #8be9f9;
+      --lavender: #c8b6ff;
+      --yellow: #ffe58a;
+      --mint: #b8f2d0;
+      --peach: #ffc9a9;
+      --ink: #3f3552;
+      --card: rgba(255,255,255,.84);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Trebuchet MS", "Nunito", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255,229,138,.7) 0 8%, transparent 9%),
+        radial-gradient(circle at 90% 10%, rgba(255,143,177,.55) 0 9%, transparent 10%),
+        radial-gradient(circle at 20% 90%, rgba(184,242,208,.65) 0 10%, transparent 11%),
+        linear-gradient(135deg, #fff3fb, #e9fbff 45%, #f4edff);
+      overflow-x: hidden;
+    }
+
+    .sparkle-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .7;
+      background-image:
+        radial-gradient(circle, white 0 2px, transparent 3px),
+        radial-gradient(circle, rgba(255,255,255,.9) 0 1px, transparent 2px);
+      background-size: 54px 54px, 31px 31px;
+      animation: floaty 9s linear infinite;
+    }
+
+    @keyframes floaty {
+      from { transform: translateY(0); }
+      to { transform: translateY(-54px); }
+    }
+
+    .phone {
+      width: min(430px, 94vw);
+      margin: 28px auto;
+      padding: 18px;
+      border-radius: 34px;
+      background: rgba(255,255,255,.5);
+      box-shadow: 0 20px 60px rgba(96, 74, 130, .22);
+      border: 3px solid rgba(255,255,255,.75);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      position: relative;
+      padding: 24px 20px 22px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--aqua), var(--lavender), #ffd6e8);
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.5), 0 12px 24px rgba(111, 94, 150, .16);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "✦ ✨ ☆ ✧ ✦";
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      color: rgba(255,255,255,.88);
+      font-size: 23px;
+      letter-spacing: 7px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 38px;
+      line-height: 1;
+      letter-spacing: .5px;
+    }
+
+    .tagline {
+      margin: 8px 0 0;
+      font-weight: 700;
+      opacity: .82;
+    }
+
+    .mascot-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .mascot {
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      animation: bounce 2.8s ease-in-out infinite;
+      flex: 0 0 auto;
+    }
+
+    .mascot svg {
+      width: 112px;
+      height: 112px;
+      overflow: visible;
+      filter: drop-shadow(0 8px 0 rgba(202, 139, 54, .18));
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    .speech {
+      max-width: 190px;
+      padding: 11px 13px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.72);
+      border: 2px solid rgba(255,255,255,.8);
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 10px 18px rgba(77, 60, 110, .12);
+    }
+
+    .section-title {
+      margin: 22px 4px 10px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .moods {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .mood {
+      border: 0;
+      padding: 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      color: var(--ink);
+      background: var(--card);
+      box-shadow: 0 8px 18px rgba(92, 70, 125, .13);
+      cursor: pointer;
+    }
+
+    .mood.active {
+      background: linear-gradient(135deg, var(--yellow), var(--pink));
+      transform: translateY(-1px);
+    }
+
+    .progress-card {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.75);
+      box-shadow: 0 8px 18px rgba(92, 70, 125, .12);
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .bar {
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(200,182,255,.35);
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,.75);
+    }
+
+    .fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--pink), var(--yellow), var(--aqua));
+      transition: width .35s ease;
+    }
+
+    .menu-group {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 26px;
+      background: rgba(255,255,255,.58);
+      border: 2px solid rgba(255,255,255,.65);
+    }
+
+    .group-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .task {
+      width: 100%;
+      border: 0;
+      margin: 7px 0;
+      padding: 13px 12px;
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: 0 6px 14px rgba(92, 70, 125, .12);
+      display: grid;
+      grid-template-columns: 34px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      text-align: left;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .18s ease, opacity .18s ease;
+    }
+
+    .task:hover { transform: translateY(-2px); }
+
+    .task.done {
+      opacity: .67;
+      text-decoration: line-through;
+      transform: scale(.985);
+    }
+
+    .task .icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fff, rgba(255,255,255,.45));
+      font-size: 21px;
+    }
+
+    .points {
+      font-weight: 900;
+      color: #8a5bd3;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(90px);
+      background: white;
+      border: 3px solid rgba(255,255,255,.8);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 900;
+      box-shadow: 0 12px 28px rgba(92,70,125,.22);
+      transition: transform .25s ease;
+      z-index: 5;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .burst {
+      position: fixed;
+      pointer-events: none;
+      font-size: 22px;
+      animation: burst .75s ease-out forwards;
+      z-index: 10;
+    }
+
+    @keyframes burst {
+      0% { transform: scale(.4) translateY(0); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: scale(1.5) translateY(-44px); opacity: 0; }
+    }
+
+    footer {
+      text-align: center;
+      margin: 18px 0 4px;
+      font-size: 13px;
+      font-weight: 800;
+      opacity: .7;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sparkle-bg"></div>
+
+  <main class="phone">
+    <section class="hero">
+      <h1>Dopamenu</h1>
+      <p class="tagline">Tiny wins for real life ✨</p>
+
+      <div class="mascot-wrap">
+        <div class="mascot" aria-label="Dopa the smiling star mascot">
+          <svg viewBox="0 0 120 120" role="img">
+            <defs>
+              <linearGradient id="starGradient" x1="20" y1="16" x2="96" y2="102" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#fff7a8"/>
+                <stop offset="0.55" stop-color="#ffe071"/>
+                <stop offset="1" stop-color="#ffc95a"/>
+              </linearGradient>
+              <linearGradient id="shineGradient" x1="34" y1="20" x2="54" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".8"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity=".1"/>
+              </linearGradient>
+            </defs>
+
+            <!-- tiny arms behind body -->
+            <path d="M28 67 C15 64, 10 55, 15 49" fill="none" stroke="#f1b755" stroke-width="8" stroke-linecap="round"/>
+            <path d="M92 67 C105 64, 110 55, 105 49" fill="none" stroke="#f1b755" stroke-width="8" stroke-linecap="round"/>
+
+            <!-- soft star body -->
+            <path
+              d="M60 8
+                 C64 8 67 11 69 15
+                 L78 36
+                 L101 38
+                 C106 38 108 44 104 48
+                 L87 64
+                 L93 88
+                 C94 93 88 97 84 94
+                 L60 81
+                 L36 94
+                 C32 97 26 93 27 88
+                 L33 64
+                 L16 48
+                 C12 44 14 38 19 38
+                 L42 36
+                 L51 15
+                 C53 11 56 8 60 8Z"
+              fill="url(#starGradient)"
+              stroke="#e9aa45"
+              stroke-width="4"
+              stroke-linejoin="round"
+            />
+
+            <!-- glossy highlight -->
+            <ellipse cx="43" cy="31" rx="15" ry="8" fill="url(#shineGradient)" transform="rotate(-25 43 31)"/>
+
+            <!-- blush cheeks -->
+            <ellipse cx="39" cy="61" rx="9" ry="6" fill="#ff8fb1" opacity=".72"/>
+            <ellipse cx="81" cy="61" rx="9" ry="6" fill="#ff8fb1" opacity=".72"/>
+
+            <!-- eyes, fully visible, no cursed clipping -->
+            <ellipse cx="48" cy="52" rx="5.3" ry="7" fill="#443358"/>
+            <ellipse cx="72" cy="52" rx="5.3" ry="7" fill="#443358"/>
+            <circle cx="46.5" cy="49.5" r="1.7" fill="#ffffff" opacity=".9"/>
+            <circle cx="70.5" cy="49.5" r="1.7" fill="#ffffff" opacity=".9"/>
+
+            <!-- tiny nose -->
+            <ellipse cx="60" cy="60" rx="2.5" ry="2" fill="#76526e" opacity=".78"/>
+
+            <!-- simple friendly smile -->
+            <path d="M52 66 Q60 73 68 66" fill="none" stroke="#443358" stroke-width="3.2" stroke-linecap="round"/>
+
+            <!-- tiny feet -->
+            <ellipse cx="46" cy="99" rx="9" ry="6" fill="#f1b755"/>
+            <ellipse cx="74" cy="99" rx="9" ry="6" fill="#f1b755"/>
+
+            <!-- little sparkle friends -->
+            <path d="M99 18 L102 25 L109 28 L102 31 L99 38 L96 31 L89 28 L96 25Z" fill="#ffffff" opacity=".9"/>
+            <path d="M18 84 L20 89 L25 91 L20 93 L18 98 L16 93 L11 91 L16 89Z" fill="#ffffff" opacity=".75"/>
+          </svg>
+        </div>
+        <div class="speech">Dopa says: tiny wins still count!</div>
+      </div>
+    </section>
+
+    <div class="section-title">How’s your brain arriving today?</div>
+    <div class="moods">
+      <button class="mood active">😵 Overwhelmed</button>
+      <button class="mood">🌈 Safe Mode</button>
+      <button class="mood">⚡ Motivated</button>
+      <button class="mood">🍓 Tiny Wins</button>
+    </div>
+
+    <section class="progress-card">
+      <div class="progress-label">
+        <span>Today’s Sparkles</span>
+        <span id="score">0 XP</span>
+      </div>
+      <div class="bar"><div class="fill" id="fill"></div></div>
+    </section>
+
+    <section class="menu-group" style="background: rgba(255,229,138,.38);">
+      <div class="group-head">🍋 Appetizers</div>
+      <button class="task" data-points="5"><span class="icon">💧</span><span>Drink water</span><span class="points">+5</span></button>
+      <button class="task" data-points="5"><span class="icon">🪥</span><span>Brush teeth</span><span class="points">+5</span></button>
+      <button class="task" data-points="5"><span class="icon">🌤️</span><span>Open blinds</span><span class="points">+5</span></button>
+    </section>
+
+    <section class="menu-group" style="background: rgba(139,233,249,.32);">
+      <div class="group-head">🫧 Reset Bites</div>
+      <button class="task" data-points="10"><span class="icon">🧽</span><span>Wipe one counter</span><span class="points">+10</span></button>
+      <button class="task" data-points="10"><span class="icon">🧺</span><span>Start laundry</span><span class="points">+10</span></button>
+      <button class="task" data-points="15"><span class="icon">🗑️</span><span>Take out trash</span><span class="points">+15</span></button>
+    </section>
+
+    <section class="menu-group" style="background: rgba(200,182,255,.32);">
+      <div class="group-head">☁️ Safe Mode</div>
+      <button class="task" data-points="5"><span class="icon">🫶</span><span>Put one hand on your chest</span><span class="points">+5</span></button>
+      <button class="task" data-points="5"><span class="icon">🪑</span><span>Sit upright for one minute</span><span class="points">+5</span></button>
+      <button class="task" data-points="5"><span class="icon">🌈</span><span>Say, “Safe Mode still counts”</span><span class="points">+5</span></button>
+    </section>
+
+    <section class="menu-group" style="background: rgba(255,201,169,.34);">
+      <div class="group-head">🍰 Desserts</div>
+      <button class="task" data-points="5"><span class="icon">☕</span><span>Make a cozy drink</span><span class="points">+5</span></button>
+      <button class="task" data-points="5"><span class="icon">🎧</span><span>Play one good song</span><span class="points">+5</span></button>
+      <button class="task" data-points="5"><span class="icon">✨</span><span>Celebrate one tiny win</span><span class="points">+5</span></button>
+    </section>
+
+    <footer>v0.3 prototype, non-cursed Dopa edition 🌈</footer>
+  </main>
+
+  <div class="toast" id="toast">Tiny win achieved ✨</div>
+
+  <script>
+    const tasks = document.querySelectorAll(".task");
+    const scoreEl = document.getElementById("score");
+    const fillEl = document.getElementById("fill");
+    const toast = document.getElementById("toast");
+    const moods = document.querySelectorAll(".mood");
+
+    let score = 0;
+    const maxScore = 85;
+
+    moods.forEach(button => {
+      button.addEventListener("click", () => {
+        moods.forEach(m => m.classList.remove("active"));
+        button.classList.add("active");
+        showToast(button.textContent.includes("Safe") ? "Safe Mode still counts 🌈" : "Mood noted ✨");
+      });
+    });
+
+    tasks.forEach(task => {
+      task.addEventListener("click", (event) => {
+        const points = Number(task.dataset.points);
+
+        if (task.classList.contains("done")) {
+          task.classList.remove("done");
+          score -= points;
+        } else {
+          task.classList.add("done");
+          score += points;
+          sparkle(event.clientX, event.clientY);
+          showToast(randomMessage());
+        }
+
+        score = Math.max(0, score);
+        scoreEl.textContent = `${score} XP`;
+        fillEl.style.width = `${Math.min((score / maxScore) * 100, 100)}%`;
+      });
+    });
+
+    function randomMessage() {
+      const messages = [
+        "Tiny win achieved ✨",
+        "Dopa is proud of you ⭐",
+        "Progress is progress 🍓",
+        "Your nervous system says thanks 🌈",
+        "A sparkle has been collected ✨"
+      ];
+      return messages[Math.floor(Math.random() * messages.length)];
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1400);
+    }
+
+    function sparkle(x, y) {
+      const symbols = ["✨", "⭐", "💖", "🌟", "✦"];
+      for (let i = 0; i < 7; i++) {
+        const span = document.createElement("span");
+        span.className = "burst";
+        span.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        span.style.left = `${x + (Math.random() * 80 - 40)}px`;
+        span.style.top = `${y + (Math.random() * 50 - 25)}px`;
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 850);
+      }
+    }
+  </script>
+</body>
+</html>
